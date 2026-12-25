@@ -14,7 +14,7 @@ Can one build a rackmount hardware switch with eight or more simultaneous 25 GbE
 
 1. Record dated, orderable single-unit sources and exact revisions. Flag missing data as unknown. Distinguish excluded listings from infeasible architectures.
 2. Trace each lane from silicon to connector. Check SerDes mode, clocks, FEC, EEPROM access, reset, firmware and thermal limits. For custom boards require stackup, routing constraints, power sequencing, mechanical clearances, DRC and fabrication quotes.
-3. On a candidate, cold boot and persist configuration, check negotiated speed and error counters, and verify MAC learning and isolation with port counters and CPU path instrumentation. Sweep ordered pairs, then run simultaneous bidirectional traffic at minimum and full frame sizes. Report throughput and loss separately from offload. Eight full-rate links imply 200 Gb/s ingress and 200 Gb/s egress. Record wall power and temperatures through thermal equilibrium.
+3. On a candidate, cold boot and persist configuration, check negotiated speed and error counters, and verify MAC learning and isolation with port counters and CPU path instrumentation. Sweep ordered pairs, then run simultaneous bidirectional traffic at minimum and full frame sizes. Report throughput and loss separately from offload. Eight full-rate links imply 200 Gb/s ingress and 200 Gb/s egress. At 64 bytes per frame plus 20 bytes of preamble and interframe overhead this is 297.62 million frames/s aggregate ingress. Record wall power and temperatures through thermal equilibrium.
 4. Keep documentary evidence, simulation and bench results distinct. Review criteria, candidate elimination and final recommendation independently at each milestone.
 
 ## Interpretation and evidence limits
@@ -23,6 +23,8 @@ Publish reproducible integration instructions and editable sources for original 
 
 Require simultaneous links and hardware forwarding. Report oversubscription and worst cross-chip cut capacity, with nonblocking performance preferred. No minimum packet rate was specified.
 
-Use a provisional US destination (ZIP 10001) for comparable shipping quotes. Require a delivered total including applicable taxes strictly below $200. Also report pre-tax subtotal and remaining headroom for other destinations. Screen conservatively against 60 W including startup and transients, flagging unknown peaks separately from sustained violations.
+Shipping destination, taxes and startup treatment are provisional screening assumptions. Flag results that depend on them for separate evaluation. Use a provisional US destination (ZIP 10001) for comparable shipping quotes. Require a delivered total including applicable taxes strictly below $200. Also report pre-tax subtotal and remaining headroom for other destinations. Screen conservatively against 60 W including startup and transients, flagging unknown peaks separately from sustained violations.
 
 A documented pre-purchase recommendation requires evidence for every constraint and a list of remaining bench risks. Reserve bench qualification for measurements. For a no-build conclusion, cite a decisive barrier for each plausible path and separate unresolved leads from failures. Missing quotes alone cannot establish impossibility.
+
+See the [initial architecture screen](docs/screen.md) for sources and bring-up gates.
