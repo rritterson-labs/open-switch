@@ -52,3 +52,5 @@ These are software blockers for the audited version. They do not establish a sil
 ## First interoperability gate
 
 Intel pages 299, 302 and 834 allow four independent lanes per EPL but classify the single-lane 25G mode as non-standard. The 25.78125 Gb/s line rate alone does not establish compatibility. Patch 4's 25G case selects 100GBASE-R with independent lanes, conflicting with the four-lane requirement in §11.3.3.6. Investigate the alternative 25.78125 Gb/s 10GBASE-R mode described on page 312. Require repeatable link training, matching peer FEC settings, clean error counters and bidirectional frame delivery on one lane, then all eight simultaneously. Reject this board for a one-shot build until that evidence exists.
+
+The four-PEP descriptor forces PEP6 and interrupt mask 0x7f in patch 4 independently of the configured PF count. Rework interrupt routing and prove readiness with absent PEPs. Patch 5 requires BAR0 and BAR4 mappings for PFs. Record BAR lengths and MSI-X availability separately from the inventory tool before attempting initialization.
