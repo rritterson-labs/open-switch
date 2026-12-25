@@ -2,11 +2,12 @@ import itertools
 import unittest
 from dataclasses import replace
 
-from tools.fabric import Bridge, CLOCK, CYCLE, LANES, PORTS, RATE, backlog, words
+from tools.fabric import Bridge, CLOCK, CYCLE, LANES, PORTS, RATE, backlog, page_zero_control, words
 
 
 class Schedule(unittest.TestCase):
     def test_register_layout(self):
+        self.assertEqual(page_zero_control(CYCLE), 0x1c839)
         self.assertEqual(words(CYCLE), [
             0x804, 0xc1c, 65536, 65536, 0x905, 0xd1d, 65536, 65536,
             0xa06, 0xe1e, 65536, 65536, 0xb07, 0xf1f, 65536])
@@ -14,7 +15,7 @@ class Schedule(unittest.TestCase):
     def test_reject_legacy_and_corrupt_lists(self):
         legacy = (None, replace(LANES[0], quad=True), replace(LANES[4], quad=True))
         for bad in (legacy, (None, *LANES), CYCLE[:-1], CYCLE+(None,)*3,
-                    CYCLE[:1]+(LANES[1],)+CYCLE[2:], CYCLE*33, CYCLE[1:]):
+                    CYCLE[:1]+(LANES[1],)+CYCLE[2:], CYCLE*28+(None,)*59, CYCLE*33, CYCLE[1:]):
             with self.subTest(bad=len(bad)), self.assertRaises(ValueError):
                 words(bad)
 
@@ -24,10 +25,10 @@ class Schedule(unittest.TestCase):
             self.assertLess(demand, CLOCK * 8 * (size+20), size)
 
     def test_all_phases_and_overload_control(self):
-        for phase in range(16):
-            self.assertEqual(backlog(16, [64]*4096, phase), 1)
+        for phase in range(len(CYCLE)):
+            self.assertEqual(backlog(len(CYCLE), [64]*4096, phase), 1)
             self.assertGreater(backlog(19, [64]*4096, phase), 100)
-            self.assertLessEqual(backlog(16, [64, 192, 193, 384, 385]*512, phase), 3)
+            self.assertLessEqual(backlog(len(CYCLE), [64, 192, 193, 384, 385]*512, phase), 3)
 
 
 class Forwarding(unittest.TestCase):
@@ -55,3 +56,32 @@ class Forwarding(unittest.TestCase):
         self.assertEqual(switch.forward(1, None, 1, 2), {4: 10})
         self.assertEqual(switch.forward(4, 10, 2, 1), {1: None})
         self.assertEqual(switch.forward(4, 20, 2, 1), {2: None})
+
+
+class Stress(unittest.TestCase):
+    def test_streaming(self):
+        from tools.fabric import streaming
+        for hz in (600_000_000, CLOCK, 699_404_762, 980_000_000):
+            for offset in range(len(CYCLE)):
+                frames = [64]*512 + [192, 193, 385, 1518, 9216]*4
+                self.assertLessEqual(streaming(CYCLE, frames, hz, offset), 2)
+        with self.assertRaisesRegex(ValueError, "insufficient"):
+            words(CYCLE, 500_000_000)
+
+    def test_learning_limits(self):
+        from tools.fabric import Notifications
+        fifo = Notifications()
+        for port in PORTS:
+            for mac in range(10):
+                self.assertEqual(fifo.post(port, 1, mac), "queued")
+            self.assertEqual(fifo.post(port, 1, 10), "quota")
+        self.assertEqual(len(fifo.events), 80)
+        self.assertEqual(fifo.pop(), (0, 1, 0))
+        self.assertEqual(fifo.post(0, 1, 10), "queued")
+        fifo = Notifications(100)
+        for mac in range(511):
+            self.assertEqual(fifo.post(mac % 8, 1, mac), "queued")
+        self.assertEqual(fifo.post(7, 1, 511), "full")
+        for mac in range(511):
+            self.assertEqual(fifo.pop(), (mac % 8, 1, mac))
+        self.assertEqual(sum(fifo.usage.values()), 0)

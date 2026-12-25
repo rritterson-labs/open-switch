@@ -20,7 +20,7 @@ LANES = tuple(Lane(epl * 4 + lane, 8 + cage * 4 + lane)
 CYCLE = tuple(slot for i in range(4) for slot in (None, LANES[i], LANES[i+4], None))
 
 
-def words(cycle):
+def words(cycle, clock=CLOCK):
     """Encode just the programmable RX or TX list, excluding implicit idle."""
     if not 2 <= len(cycle) <= 513 or cycle[0] is not None:
         raise ValueError("page size or implicit idle")
@@ -32,9 +32,16 @@ def words(cycle):
             if min(b-a for a, b in pairwise(hits + [hits[0]+len(cycle)])) < 4:
                 raise ValueError("cyclic probe spacing")
     for port in LANES:
-        if cycle.count(port) * CLOCK * 84 * 8 < RATE * len(cycle):
+        hits = [i for i, p in enumerate(cycle) if p == port]
+        gap = max(b-a for a, b in pairwise(hits + [hits[0]+len(cycle)]))
+        if clock * 84 * 8 < RATE * gap:
             raise ValueError("insufficient minimum frame service")
     return [1 << 16 if p is None else p.physical | p.logical << 8 for p in cycle[1:]]
+
+
+def page_zero_control(cycle, clock=CLOCK):
+    last = len(words(cycle, clock)) - 1
+    return 1 | last << 2 | 1 << 11 | last << 13
 
 
 def backlog(period, lengths, phase):
@@ -80,3 +87,50 @@ class Bridge:
         known = self.fdb.get((vid, destination))
         return {p: vid if p in self.trunks else None for p, vids in self.members.items()
                 if p != port and vid in vids and known in (None, p)}
+
+
+def streaming(cycle, frames, clock=CLOCK, offset=0):
+    """Synchronized eight-source input, one probe per cycle, no downstream stalls."""
+    words(cycle, clock)
+    queues = dict.fromkeys(LANES, 0)
+    peak = 0
+    tick = 0
+    now = 0
+    for size in frames:
+        if not 64 <= size <= 9216:
+            raise ValueError("unsupported size")
+        now += 20 * 8 * clock
+        for start in range(0, size, 192):
+            now += min(192, size-start) * 8 * clock
+            while tick * RATE < now:
+                slot = cycle[(tick + offset) % len(cycle)]
+                if slot and queues[slot]:
+                    queues[slot] -= 1
+                tick += 1
+            for port in queues:
+                queues[port] += 1
+                peak = max(peak, queues[port])
+    return peak
+
+
+class Notifications:
+    """Single-consumer learning event FIFO. Model drops separately from IRQ delivery."""
+    def __init__(self, watermark=10):
+        from collections import deque
+        self.events = deque()
+        self.usage = dict.fromkeys(PORTS, 0)
+        self.watermark = watermark
+
+    def post(self, port, vid, source):
+        if self.usage[port] >= self.watermark:
+            return "quota"
+        if len(self.events) == 511:
+            return "full"
+        self.events.append((port, vid, source))
+        self.usage[port] += 1
+        return "queued"
+
+    def pop(self):
+        port, vid, source = self.events.popleft()
+        self.usage[port] -= 1
+        return port, vid, source
