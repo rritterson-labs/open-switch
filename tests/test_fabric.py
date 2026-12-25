@@ -1,0 +1,57 @@
+import itertools
+import unittest
+from dataclasses import replace
+
+from tools.fabric import Bridge, CLOCK, CYCLE, LANES, PORTS, RATE, backlog, words
+
+
+class Schedule(unittest.TestCase):
+    def test_register_layout(self):
+        self.assertEqual(words(CYCLE), [
+            0x804, 0xc1c, 65536, 65536, 0x905, 0xd1d, 65536, 65536,
+            0xa06, 0xe1e, 65536, 65536, 0xb07, 0xf1f, 65536])
+
+    def test_reject_legacy_and_corrupt_lists(self):
+        legacy = (None, replace(LANES[0], quad=True), replace(LANES[4], quad=True))
+        for bad in (legacy, (None, *LANES), CYCLE[:-1], CYCLE+(None,)*3,
+                    CYCLE[:1]+(LANES[1],)+CYCLE[2:], CYCLE*33, CYCLE[1:]):
+            with self.subTest(bad=len(bad)), self.assertRaises(ValueError):
+                words(bad)
+
+    def test_every_frame_length(self):
+        for size in range(64, 9217):
+            demand = RATE * ((size+191)//192) * len(CYCLE)
+            self.assertLess(demand, CLOCK * 8 * (size+20), size)
+
+    def test_all_phases_and_overload_control(self):
+        for phase in range(16):
+            self.assertEqual(backlog(16, [64]*4096, phase), 1)
+            self.assertGreater(backlog(19, [64]*4096, phase), 100)
+            self.assertLessEqual(backlog(16, [64, 192, 193, 384, 385]*512, phase), 3)
+
+
+class Forwarding(unittest.TestCase):
+    def test_every_permutation_including_hairpin_suppression(self):
+        switch = Bridge(dict.fromkeys(PORTS, 1), {})
+        switch.enabled = True
+        for port in PORTS:
+            switch.forward(port, None, port, 99)
+        for permutation in itertools.permutations(PORTS):
+            for src, dst in enumerate(permutation):
+                self.assertEqual(switch.forward(src, None, src, dst),
+                                 {} if src == dst else {dst: None})
+
+    def test_vlan_isolation_moves_and_fail_closed(self):
+        switch = Bridge({0: 10, 1: 10, 2: 20, 3: 20}, {4: [10, 20], 5: [20]})
+        self.assertEqual(switch.forward(0, None, 1, 2), {})
+        switch.enabled = True
+        for port, tag in [(0, 10), (1, 20), (4, None), (5, 10), (6, 20), (7, None)]:
+            self.assertEqual(switch.forward(port, tag, 1, 2), {})
+        self.assertFalse(switch.fdb)
+        self.assertEqual(switch.forward(0, None, 1, 2), {1: None, 4: 10})
+        self.assertEqual(switch.forward(2, None, 1, 2), {3: None, 4: 20, 5: 20})
+        self.assertEqual(switch.forward(4, 10, 2, 1), {0: None})
+        self.assertEqual(switch.forward(4, 20, 2, 1), {2: None})
+        self.assertEqual(switch.forward(1, None, 1, 2), {4: 10})
+        self.assertEqual(switch.forward(4, 10, 2, 1), {1: None})
+        self.assertEqual(switch.forward(4, 20, 2, 1), {2: None})
