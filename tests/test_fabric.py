@@ -59,12 +59,13 @@ class Forwarding(unittest.TestCase):
 
 
 class Stress(unittest.TestCase):
+    frames = [64]*512 + [192, 193, 385, 1518, 9216]*4
+
     def test_streaming(self):
         from tools.fabric import streaming
         for hz in (600_000_000, CLOCK, 699_404_762, 980_000_000):
             for offset in range(len(CYCLE)):
-                frames = [64]*512 + [192, 193, 385, 1518, 9216]*4
-                self.assertLessEqual(streaming(CYCLE, frames, hz, offset), 2)
+                self.assertLessEqual(streaming(CYCLE, self.frames, hz, offset), 2)
         with self.assertRaisesRegex(ValueError, "insufficient"):
             words(CYCLE, 500_000_000)
 
@@ -94,7 +95,7 @@ class Stress(unittest.TestCase):
             self.assertEqual([reg & 255 for reg in regs if reg != 65536],
                              [4, base, 5, base+1, 6, base+2, 7, base+3])
             for offset in range(len(cycle)):
-                self.assertLessEqual(streaming(cycle, [64, 193, 1518]*32,
+                self.assertLessEqual(streaming(cycle, self.frames,
                                                600_000_000, offset, subsystem=subsystem), 2)
         with self.assertRaises(ValueError):
             words(CYCLE, subsystem=0x01c0)
