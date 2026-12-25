@@ -1,6 +1,6 @@
 # open-switch
 
-Can one build a rackmount hardware switch with eight or more simultaneous 25 GbE links for under US$200 and at most 60 W? **Investigation in progress. No build is qualified.**
+Can one build a rackmount hardware switch with eight or more simultaneous 25 GbE links for under US$200 and at most 60 W? **No qualifying build found.** See the [decision and closest configuration](docs/decision.md) before purchasing parts.
 
 ## Acceptance criteria
 
