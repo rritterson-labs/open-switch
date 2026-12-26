@@ -20,3 +20,20 @@ jobs:
           curl -fsSL --retry 3 https://raw.githubusercontent.com/WeebDataHoarder/fm10k-rdif-setup/b5acea0a8b363be74114bb4e102b8423a710403f/platform/rrc_2x100gm/fm_platform_attributes.cfg -o "$RUNNER_TEMP/board.cfg"
           echo "e61705540217960a684d30c3e2caeeaa9feb1ec2c37640cc0aa7892e6b9e3c8b  $RUNNER_TEMP/board.cfg" | sha256sum -c -
           python3 -B -m tools.board_map "$RUNNER_TEMP/board.cfg"
+      - name: Cross-check SONiC platform, breakout and ASIC maps
+        run: |
+          base=https://raw.githubusercontent.com/sonic-net/sonic-buildimage/cbd805516d447590cbfaa934ee0a444a66673b2f/device/
+          dx=celestica/x86_64-cel_seastone-r0
+          ix=quanta/x86_64-quanta_ix8_rglbmc-r0/Quanta-IX8-56X
+          fetch_profile() {
+            curl -fsSL --retry 3 "$base$1" -o "$RUNNER_TEMP/$2"
+          }
+          fetch_profile "$dx/platform.json" dx.json
+          fetch_profile "$dx/Seastone-DX010-25-50/hwsku.json" dxsku.json
+          fetch_profile "$dx/Seastone-DX010-25-50/port_config.ini" dx.ini
+          fetch_profile "$dx/Seastone-DX010-25-50/sai.profile" dx.sai
+          fetch_profile "$dx/th-seastone-dx010-config-flex-all.bcm" dx.bcm
+          fetch_profile "$ix/port_config.ini" ix.ini
+          fetch_profile "$ix/td3-ix8-48x25G+8x100G.config.bcm" ix.bcm
+          fetch_profile dell/x86_64-dell_z9100_c2538-r0/platform.json dell.json
+          python3 -B -m tools.sonic_map "$RUNNER_TEMP"
