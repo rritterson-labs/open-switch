@@ -1,6 +1,6 @@
 # open-switch
 
-**Current target** — eight simultaneous 25 GbE links on the Silicom card, under $300 excluding breakout cables, at most 60 W and 2U. See the [revised design and verification status](docs/silicom-300.md). The [earlier $200 decision](docs/decision.md) is historical.
+**Current target** — eight simultaneous hardware-switched 25 GbE links on any purchasable hardware, under $300 delivered excluding external breakout cables, at most 60 W and 2U, quieter than an R740 with HP fans at 30%. See the [market comparison](docs/market.md), [integrated Atom candidate](docs/atom.md) and [earlier Silicom/Pi design](docs/silicom-300.md). No build has qualified.
 
 ## Acceptance criteria
 
@@ -8,6 +8,7 @@
 * Identify a bootable switch or router OS, its license, the board support and the driver or SDK that programs the forwarding hardware. Establish learned L2 forwarding between every pair of ports, including across chips, without host forwarding. A NIC with virtual switching alone is insufficient.
 * Budget one working unit in USD. Include boards, controller, storage, licenses, PSU, cooling, rack hardware, enclosure, adapters, mandatory internal cabling, fabrication minimums, assembly, tooling specific to the build, prototype costs and delivery. Track taxes and destination assumptions separately. Do not amortize over a production run. Exclude external breakout cables from switch cost. Include their local electrical load.
 * Require at most 60 W at the system input with all claimed links active, including conversion losses, cooling and installed local modules. Record media, load, ambient and peak separately. Typical draw alone cannot qualify. Verify rack fit within 2U including mounts and airflow, prefer 1U.
+* Require closet operation strictly quieter than the reference R740 with HP fans at 30%. Compare complete systems at matched distance, ambient and placement. See the [measurement protocol](docs/atom.md#closet-test).
 * Rank qualifying options by total price, power, port count then size. Keep alternatives and explain trade-offs, especially large power penalties for small savings.
 
 ## Verification before recommending a build
