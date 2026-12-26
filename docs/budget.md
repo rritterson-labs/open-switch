@@ -1,3 +1,5 @@
+> Historical $200 study. See the [current $300 design](silicom-300.md).
+
 # Purchase screen and closest sampled configuration
 
 Snapshot 2026-12-25. USD for one build. No purchases. **None of the sampled configurations qualifies.** These are partial bills for specific combinations. Prices are observations, not universal component minima. Only subtract a priced item if its function is covered elsewhere.
@@ -21,7 +23,7 @@ The kit showed two available, the cable more than ten with free standard shippin
 
 ## Sensitivity to architecture
 
-Run `python3 -B tools/budget.py` to reproduce prices in cents. Columns omit all unknowns above. Maximum kit price assumes every missing cost and freight is zero and caps spend at $199.99.
+Run `git show 135c744:tools/budget.py | python3 -B` to reproduce prices in cents. Columns omit all unknowns above. Maximum kit price assumes every missing cost and freight is zero and caps spend at $199.99.
 
 | Controller and adapter | With two breakouts | No cables | Maximum kit with breakouts |
 |---|---:|---:|---:|

@@ -11,3 +11,12 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -B -m unittest discover -s tests -v
+      - name: Inspect pinned OpenWrt Pi 5 device trees
+        run: |
+          curl -fsSL --retry 3 https://downloads.openwrt.org/releases/25.12.0/targets/bcm27xx/bcm2712/openwrt-25.12.0-bcm27xx-bcm2712-rpi-5-squashfs-factory.img.gz -o "$RUNNER_TEMP/pi.img.gz"
+          python3 -B -m tools.pi_image "$RUNNER_TEMP/pi.img.gz"
+      - name: Validate published Silicom board mapping
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/WeebDataHoarder/fm10k-rdif-setup/b5acea0a8b363be74114bb4e102b8423a710403f/platform/rrc_2x100gm/fm_platform_attributes.cfg -o "$RUNNER_TEMP/board.cfg"
+          echo "e61705540217960a684d30c3e2caeeaa9feb1ec2c37640cc0aa7892e6b9e3c8b  $RUNNER_TEMP/board.cfg" | sha256sum -c -
+          python3 -B -m tools.board_map "$RUNNER_TEMP/board.cfg"
