@@ -82,9 +82,57 @@ def verify(folder):
     if [c for c in alt_commands if c.startswith("add vlan port")] != (
             ["add vlan port 100 1..8"] + [f"add vlan port {200+n} {n}" for n in range(9,25)]):
         raise ValueError("static allocation quarantine failed")
+    verify_mixed(app, base, pattern)
     print(up, down, optics)
     print([line for line in commands if line.startswith("add vlan port")])
     print(app.port_admin_commands(parsed, {"enabled": enabled}))
+
+
+def verify_mixed(app, base, pattern):
+    """Exercise actual validation, topology, VLAN and optical control generators."""
+    modes = {"L": dict(layout="split", speeds=[25000]*4),
+             "H": dict(layout="bonded", speed=100000),
+             "-": dict(layout="bonded", speed=40000)}
+    for code, masks, active, total in (
+            ("LLH---", [4095,0], list(range(1,10)), 440000),
+            ("HHL---", [4095,0], [1,5,9,10,11,12], 440000),
+            ("LLLH--", [4095,15], list(range(1,14)), 500000),
+            ("LLLHHH", [4095,4095], list(range(1,14))+[17,21], 620000)):
+        request = {g["key"]:modes[t] for g,t in zip(app.GROUPS, code)}
+        try:
+            app.validate_requested({}, {"groups": request})
+        except app.ApiError:
+            if total <= 600000:
+                raise
+        else:
+            if total > 600000:
+                raise ValueError("missing bandwidth warning")
+        raw, parsed = app.generate_platform(base, request)
+        # Fixed variant removes idle slot and future resize reservations.
+        def limit(m):
+            p = int(m[2])
+            if not 1 <= p <= 24:
+                return m[0]
+            speed = 25000 if code[(p-1)//4]=="L" else (int(m[3]) if p%4==1 else 0)
+            return m[1]+str(speed)
+        fixed = pattern.sub(limit, raw)
+        if sum(int(m[3]) for m in pattern.finditer(fixed)) != total:
+            raise ValueError("fixed reservation mismatch")
+        for obj in (parsed, app.parse_platform_text(fixed)):
+            ep = app.topology_endpoints(obj)
+            enabled = {p["key"]: p["logical"] in active for p in ep}
+            up, down, optics = app.port_admin_plan(obj, {"enabled":enabled})
+            if (obj["total"],up,[a["mask"] for a in optics]) != (total,active,masks):
+                raise ValueError("mixed port allocation")
+            vlans = [{"id":1},{"id":100,"untagged":[k for k,v in enabled.items() if v]}]
+            vlans += [{"id":200+p["logical"],"untagged":[p["key"]]} for p in ep
+                      if p["logical"] in down]
+            v = app.validate_vlan_config({"vlans":vlans},obj)
+            cmds = app.vlan_commands(obj,v,reset=True)
+            if code=="LLH---" and ("add vlan port 100 1..9" not in cmds or
+                    "set port config 1..9 pvid 100" not in cmds or down != [13,17,21]):
+                raise ValueError("mixed VLAN")
+        print(code, active, masks, total, sum(int(m[3]) for m in pattern.finditer(raw)))
 
 
 if __name__ == "__main__":
