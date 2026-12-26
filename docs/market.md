@@ -1,5 +1,7 @@
 # Expanded 25 GbE hardware comparison
 
+The integrated designs below use preliminary budget and power estimates. The [dedicated enclosure plan](enclosure.md) supersedes those estimates for R2T7N at $291.88 including provisional tax and 47.2 W modeled typical input.
+
 US research snapshot 2026-12-25. **No purchase cleared every gate.** The [integrated Atom switch](atom.md) is the best development candidate for multimode fiber. Retain the [Pi design](silicom-300.md) for passive copper. Neither is bench-qualified. The least expensive complete switch observed here was the $184.99 DX010, with much worse observed power than the target.
 
 The limits are eight independent 25 GbE ports switched in hardware, locally manageable, strictly under $300 delivered excluding external breakouts, at most 60 W at input, ≤2U and strictly quieter than the user's R740 with HP fans at 30%. Any failed constraint removes an offer from consideration. Missing proof is a hold. Prices are single-build observations, including full minimum lots. They do not guarantee checkout, condition or software entitlements. The provisional ZIP 10001 comparison uses [8.875%](https://portal.311.nyc.gov/article/?kanumber=KA-01675) on the entire estimated amount. The pre-tax cap is $275.54 under single-rounding assumptions. Other destinations may change the result.
