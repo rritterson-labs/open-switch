@@ -1,5 +1,7 @@
 # Integrated Silicom switch with closet cooling
 
+[Dedicated 2U enclosure plan and revised budget](enclosure.md) · [Drawing](enclosure-plan.pdf) · [Editable BOM](enclosure-bom.xlsx)
+
 **Best engineering lead, conditional on optical peers. No order recommendation.** Dell [R2T7N](https://www.ebay.com/itm/133528614500) and [0891G5](https://www.ebay.com/itm/136290231644) appear on the [community identity list](https://github.com/Sakana-bot/pe31625g24dira-switch-stack/blob/8148bae688158f3173cdd03b474835c289f96f90/HARDWARE_IDENTITY.md). Labels alone cannot confirm the board revision. Favor the returnable R2T7N. The cheaper listing lacks a bracket and returns. Secure a VPD dump, optical connector and power header photos, SSD mounting dimensions and proof of independent startup before buying.
 
 [Silicom](https://www.silicom-usa.com/pr/server-adapters/switch-on-nic-server-adapters/pe31625g24dira-server-adapter/) lists the PE31625G24DIRA-MPS with FM10840, Atom E3826, 2 GB, SATA M.2, dual RJ45, fixed 850 nm optics and two MPO24 connectors. A separate six-pin 12 V input supplies the board. This removes the proposed Pi connection **if** it can start outside a host. Verify cold starts with no slot, including clocks, reset, management Ethernet, boot media and recovery after AC loss. Confirm the exact pinout and current rating with the OEM before selecting a harness. Do not infer wiring from the plug shape. A required host would invalidate this bill.
@@ -23,7 +25,7 @@ Run `python3 -IB tools/atom_profile.py PATH_TO_REVIEWED_CHECKOUT/webui` with the
 * The alternative static profile models all groups split, overrides the speed fields to 25G on 1–8 and 10G elsewhere, and powers down 9–24. Its raw speed fields and parsed total both equal 380 Gb/s, with identical optical masks. It passes the upstream parser. This variant assumes no dynamic resizing and individual quarantine VLANs for all 16 unused endpoints. The SDK must still accept the profile.
 * The independent eight-lane scheduler at 600 and 675 MHz tested all 16 phases with 100 repetitions of 64, 193, 1518 and 9216-byte frames per lane. The 9216-byte case stresses the scheduler only. The tested access policy caps frames at 1536. Peak queue was two modeled segments. All 56 learned directions passed in the reference bridge. This models active traffic only. It cannot establish proprietary SDK behavior, physical signal quality, real buffering, or offload.
 
-## One-unit estimate
+## Preliminary one-unit estimate (superseded by the enclosure BOM)
 
 | Item | USD |
 |---|---:|

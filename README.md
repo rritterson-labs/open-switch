@@ -1,5 +1,7 @@
 # open-switch
 
+[Dedicated 2U enclosure plan and revised budget](docs/enclosure.md) · [Drawing](docs/enclosure-plan.pdf) · [Editable BOM](docs/enclosure-bom.xlsx)
+
 **Current target** — eight simultaneous hardware-switched 25 GbE links on any purchasable hardware, under $300 delivered excluding external breakout cables, at most 60 W and 2U, quieter than an R740 with HP fans at 30%. See the [market comparison](docs/market.md), [integrated Atom candidate](docs/atom.md) and [earlier Silicom/Pi design](docs/silicom-300.md). No build has qualified.
 
 ## Acceptance criteria
