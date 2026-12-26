@@ -1,6 +1,8 @@
 # open-switch
 
-[Dedicated 2U enclosure plan and revised budget](docs/enclosure.md) · [Drawing](docs/enclosure-plan.pdf) · [Editable BOM](docs/enclosure-bom.xlsx)
+[PoE revision and internal patch panel](docs/poe-panel.md) · [1U and 2U layouts](docs/poe-layouts.pdf) · [PoE budget](docs/poe-bom.xlsx)
+
+[Earlier AC enclosure plan and budget](docs/enclosure.md) · [Drawing](docs/enclosure-plan.pdf) · [Editable BOM](docs/enclosure-bom.xlsx)
 
 **Current target** — eight simultaneous hardware-switched 25 GbE links on any purchasable hardware, under $300 delivered excluding external breakout cables, at most 60 W and 2U, quieter than an R740 with HP fans at 30%. See the [market comparison](docs/market.md), [integrated Atom candidate](docs/atom.md) and [earlier Silicom/Pi design](docs/silicom-300.md). No build has qualified.
 
@@ -8,7 +10,7 @@
 
 * Count independent external 25 GbE Ethernet interfaces. Report native sockets separately from breakouts. A breakout counts only with evidence of concurrent operation in the target OS and a documented fanout choice. Exclude internal links and management.
 * Identify a bootable switch or router OS, its license, the board support and the driver or SDK that programs the forwarding hardware. Establish learned L2 forwarding between every pair of ports, including across chips, without host forwarding. A NIC with virtual switching alone is insufficient.
-* Budget one working unit in USD. Include boards, controller, storage, licenses, PSU, cooling, rack hardware, enclosure, adapters, mandatory internal cabling, fabrication minimums, assembly, tooling specific to the build, prototype costs and delivery. Track taxes and destination assumptions separately. Do not amortize over a production run. Exclude external breakout cables from switch cost. Include their local electrical load.
+* Budget one working unit in USD. Include boards, controller, storage, licenses, PSU, cooling, rack hardware, enclosure, adapters, mandatory internal cabling, fabrication minimums, assembly, tooling specific to the build, prototype costs and delivery. Track taxes and destination assumptions separately. Do not amortize over a production run. Exclude breakout cables from switch cost and show the all-in amount separately for mandatory internal fanouts once quoted. Include their local electrical load.
 * Require at most 60 W at the system input with all claimed links active, including conversion losses, cooling and installed local modules. Record media, load, ambient and peak separately. Typical draw alone cannot qualify. Verify rack fit within 2U including mounts and airflow, prefer 1U.
 * Require closet operation strictly quieter than the reference R740 with HP fans at 30%. Compare complete systems at matched distance, ambient and placement. See the [measurement protocol](docs/atom.md#closet-test).
 * Rank qualifying options by total price, power, port count then size. Keep alternatives and explain trade-offs, especially large power penalties for small savings.
