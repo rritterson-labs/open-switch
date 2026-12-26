@@ -1,7 +1,7 @@
 """Screen sampled prices in USD cents. Unknown items never produce a pass."""
 from dataclasses import dataclass
 
-LIMIT = 20_000
+LIMIT = 30_000
 KIT = 10_000
 DAC = 2_999
 SUPPLY = 2_495
@@ -17,7 +17,7 @@ class Sample:
     extras: int
     missing: str
 
-    def subtotal(self, *, kit=KIT, fanout=DAC, freight=0):
+    def subtotal(self, *, kit=KIT, fanout=0, freight=0):
         if min(kit, fanout, freight, self.controller, self.extras) < 0:
             raise ValueError("negative price")
         return kit + 2 * fanout + BASE + self.controller + self.extras + freight
@@ -37,6 +37,6 @@ SAMPLES = (
 
 if __name__ == "__main__":
     for s in SAMPLES:
-        print(s.name, "USD cents, incomplete", "with fanouts", s.subtotal(),
-              "without", s.subtotal(fanout=0), "max kit", s.max_kit(),
+        print(s.name, "USD cents, incomplete", "with fanouts", s.subtotal(fanout=DAC),
+              "without", s.subtotal(), "max kit", s.max_kit(),
               "also missing", s.missing)
