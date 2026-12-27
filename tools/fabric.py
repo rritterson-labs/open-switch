@@ -15,7 +15,9 @@ class Lane:
 
 
 def board_lanes(subsystem):
-    """Silicom March 2020 v3 EPL assignments, subject to hardware verification."""
+    """Candidate maps only. 01d0 uses the integrated Atom fixed-slot profile."""
+    if subsystem == 0x01d0:
+        return tuple(Lane(i, i+1) for i in PORTS)
     epls = {0x01c0: (1, 6), 0x01c1: (1, 7), 0x01c2: (1, 7)}[subsystem]
     return tuple(Lane(epl * 4 + lane, 8 + cage * 4 + lane)
                  for cage, epl in enumerate(epls) for lane in range(4))
