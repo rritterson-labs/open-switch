@@ -28,3 +28,5 @@ Shipping destination, taxes and startup treatment are provisional screening assu
 A documented pre-purchase recommendation requires evidence for every constraint and a list of remaining bench risks. Reserve bench qualification for measurements. For a no-build conclusion, cite a decisive barrier for each plausible path and separate unresolved leads from failures. Missing quotes alone cannot establish impossibility.
 
 See the [initial architecture screen](docs/screen.md) for sources and bring-up gates.
+
+The [controller audit and inventory tool](docs/controller.md) cover PCIe and breakout dependencies.
