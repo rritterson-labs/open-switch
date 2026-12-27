@@ -32,3 +32,5 @@ See the [initial architecture screen](docs/screen.md) for sources and bring-up g
 The [controller audit and inventory tool](docs/controller.md) cover PCIe and breakout dependencies.
 
 See [eight-port simulation results](docs/simulation.md) for the proposed schedule and its limits.
+
+See the [one-unit budget](docs/budget.md) for the closest sampled configurations and purchase limits.
