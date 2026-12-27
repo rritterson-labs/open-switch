@@ -1,3 +1,5 @@
+> Historical $200 study. See the [current $300 design](silicom-300.md).
+
 # Build decision • 25 December 2026
 
 **No-go under $200.** I found no plausible, reproducible one-unit design meeting all four limits with hardware L2 offload and a supported control plane. Do not order a prototype on this budget. The conclusion applies to the sourcing and engineering evidence below. It does not assert a lower bound on every future auction, donated machine or unpublished PCB.

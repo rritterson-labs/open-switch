@@ -1,3 +1,5 @@
+> Historical $200 study. See the [current $300 design](silicom-300.md).
+
 # Initial architecture screen
 
 Research snapshot, 2026-12-25. Prices are observed USD listings, subject to stock, location and checkout. No hardware tested or ordered. The supplied handoff supplies hypotheses. Its suggested initial purchase and physical tests are deferred pending feasibility.

@@ -1,12 +1,12 @@
 # open-switch
 
-Can one build a rackmount hardware switch with eight or more simultaneous 25 GbE links for under US$200 and at most 60 W? **No qualifying build found.** See the [decision and closest configuration](docs/decision.md) before purchasing parts.
+**Current target** — eight simultaneous 25 GbE links on the Silicom card, under $300 excluding breakout cables, at most 60 W and 2U. See the [revised design and verification status](docs/silicom-300.md). The [earlier $200 decision](docs/decision.md) is historical.
 
 ## Acceptance criteria
 
-* Count independent external 25 GbE Ethernet interfaces. Report native sockets separately from breakouts. A breakout counts only with evidence of concurrent operation in the target OS and the required fanouts in the budget. Exclude internal links and management.
+* Count independent external 25 GbE Ethernet interfaces. Report native sockets separately from breakouts. A breakout counts only with evidence of concurrent operation in the target OS and a documented fanout choice. Exclude internal links and management.
 * Identify a bootable switch or router OS, its license, the board support and the driver or SDK that programs the forwarding hardware. Establish learned L2 forwarding between every pair of ports, including across chips, without host forwarding. A NIC with virtual switching alone is insufficient.
-* Budget one working unit in USD. Include boards, controller, storage, licenses, PSU, cooling, rack hardware, enclosure, adapters, mandatory cabling, fabrication minimums, assembly, tooling specific to the build, prototype costs and delivery. Track taxes and destination assumptions separately. Do not amortize over a production run. Show ordinary external link media separately and test sensitivity to including them.
+* Budget one working unit in USD. Include boards, controller, storage, licenses, PSU, cooling, rack hardware, enclosure, adapters, mandatory internal cabling, fabrication minimums, assembly, tooling specific to the build, prototype costs and delivery. Track taxes and destination assumptions separately. Do not amortize over a production run. Exclude external breakout cables from switch cost. Include their local electrical load.
 * Require at most 60 W at the system input with all claimed links active, including conversion losses, cooling and installed local modules. Record media, load, ambient and peak separately. Typical draw alone cannot qualify. Verify rack fit within 2U including mounts and airflow, prefer 1U.
 * Rank qualifying options by total price, power, port count then size. Keep alternatives and explain trade-offs, especially large power penalties for small savings.
 
@@ -23,7 +23,7 @@ Publish reproducible integration instructions and editable sources for original 
 
 Require simultaneous links and hardware forwarding. Report oversubscription and worst cross-chip cut capacity, with nonblocking performance preferred. No minimum packet rate was specified.
 
-Shipping destination, taxes and startup treatment are provisional screening assumptions. Flag results that depend on them for separate evaluation. Use a provisional US destination (ZIP 10001) for comparable shipping quotes. Require a delivered total including applicable taxes strictly below $200. Also report pre-tax subtotal and remaining headroom for other destinations. Screen conservatively against 60 W including startup and transients, flagging unknown peaks separately from sustained violations.
+Shipping destination, taxes and startup treatment are provisional screening assumptions. Flag results that depend on them for separate evaluation. Use a provisional US destination (ZIP 10001) for comparable shipping quotes. Require a delivered total including applicable taxes strictly below $300. Also report pre-tax subtotal and remaining headroom for other destinations. Screen conservatively against 60 W including startup and transients, flagging unknown peaks separately from sustained violations.
 
 A documented pre-purchase recommendation requires evidence for every constraint and a list of remaining bench risks. Reserve bench qualification for measurements. For a no-build conclusion, cite a decisive barrier for each plausible path and separate unresolved leads from failures. Missing quotes alone cannot establish impossibility.
 
@@ -33,4 +33,4 @@ The [controller audit and inventory tool](docs/controller.md) cover PCIe and bre
 
 See [eight-port simulation results](docs/simulation.md) for the proposed schedule and its limits.
 
-See the [one-unit budget](docs/budget.md) for the closest sampled configurations and purchase limits.
+See the [historical $200 budget](docs/budget.md) for the closest sampled configurations and purchase limits.
