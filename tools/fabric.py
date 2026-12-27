@@ -14,24 +14,35 @@ class Lane:
     quad: bool = False
 
 
-LANES = tuple(Lane(epl * 4 + lane, 8 + cage * 4 + lane)
-              for cage, epl in enumerate((1, 7)) for lane in range(4))
-# Cycle zero is implicit. All other None entries are explicit idle probes.
-CYCLE = tuple(slot for i in range(4) for slot in (None, LANES[i], LANES[i+4], None))
+def board_lanes(subsystem):
+    """Silicom March 2020 v3 EPL assignments, subject to hardware verification."""
+    epls = {0x01c0: (1, 6), 0x01c1: (1, 7), 0x01c2: (1, 7)}[subsystem]
+    return tuple(Lane(epl * 4 + lane, 8 + cage * 4 + lane)
+                 for cage, epl in enumerate(epls) for lane in range(4))
 
 
-def words(cycle, clock=CLOCK):
+def schedule(lanes):
+    # Cycle zero is implicit. All other None entries are explicit idle probes.
+    return tuple(slot for i in range(4) for slot in (None, lanes[i], lanes[i+4], None))
+
+
+LANES = board_lanes(0x01c2)
+CYCLE = schedule(LANES)
+
+
+def words(cycle, clock=CLOCK, *, subsystem=0x01c2):
     """Encode just the programmable RX or TX list, excluding implicit idle."""
+    lanes = board_lanes(subsystem)
     if not 2 <= len(cycle) <= 513 or cycle[0] is not None:
         raise ValueError("page size or implicit idle")
-    if {p for p in cycle if p is not None} != set(LANES):
+    if {p for p in cycle if p is not None} != set(lanes):
         raise ValueError("need eight separate external physical/logical pairs")
     for key in (lambda p: p.logical, lambda p: p.physical // 4):
-        for group in {key(p) for p in LANES}:
+        for group in {key(p) for p in lanes}:
             hits = [i for i, p in enumerate(cycle) if p and key(p) == group]
             if min(b-a for a, b in pairwise(hits + [hits[0]+len(cycle)])) < 4:
                 raise ValueError("cyclic probe spacing")
-    for port in LANES:
+    for port in lanes:
         hits = [i for i, p in enumerate(cycle) if p == port]
         gap = max(b-a for a, b in pairwise(hits + [hits[0]+len(cycle)]))
         if clock * 84 * 8 < RATE * gap:
@@ -89,10 +100,10 @@ class Bridge:
                 if p != port and vid in vids and known in (None, p)}
 
 
-def streaming(cycle, frames, clock=CLOCK, offset=0):
+def streaming(cycle, frames, clock=CLOCK, offset=0, *, subsystem=0x01c2):
     """Synchronized eight-source input, one probe per cycle, no downstream stalls."""
-    words(cycle, clock)
-    queues = dict.fromkeys(LANES, 0)
+    words(cycle, clock, subsystem=subsystem)
+    queues = dict.fromkeys(board_lanes(subsystem), 0)
     peak = 0
     tick = 0
     now = 0
