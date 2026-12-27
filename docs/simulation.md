@@ -24,3 +24,5 @@ The 15 programmed words have last index 14, Quad clear and simulated page-zero c
 ## Limits on the conclusion
 
 The proposed list can service the modeled external demand. Intel table 1-1 lists 980 MHz, §5.4 uses 675 MHz and page 662 documents a roughly 699.4 MHz default. The [patch clock calculation](https://mails.dpdk.org/archives/dev/2020-March/160463.html) omits the output divider and factor of two in the programmable case (Intel p. 49). Verify actual PLL lock, mux, selection and dividers. Page 62 reports a 129 Gb/s ingress crossbar despite a 400 Gb/s Ethernet rating on page 13. One 192-byte segment per 675 MHz cycle gives 129.6 **GB/s** of theoretical transfer capacity. A unit error is plausible but unconfirmed. A literal aggregate 129 Gb/s limit would preclude sustained 200 Gb/s ingress for large frames. Do not infer measured throughput or peer interoperability from these tests.
+
+The [asynchronous learning experiment](learning.md) adds finite table placement, aging, delayed moves and overload tests.
