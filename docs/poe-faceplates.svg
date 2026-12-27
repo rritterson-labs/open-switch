@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460mm" height="440mm" viewBox="0 0 460 440">
+<rect width="460" height="440" fill="white"/>
+<g font-family="sans-serif" fill="#103247" font-size="4">
+<text x="20" y="11" font-weight="bold">OPEN SWITCH    /    FRONT INSERTS    •    1:1 nominal mm    /    print at actual size</text>
+<text x="20" y="18">Dry fit templates only. Blue is the LC body allowance. Orange is the SR4 adapter envelope. Grey is a blank.</text>
+<text x="20" y="31" font-weight="bold">1U    /    1 card    /    420 × 40.5    /    centers from left edge</text>
+<g transform="translate(20,35)">
+<rect width="420" height="40.5" fill="#f7faf9" stroke="#103247" stroke-width=".3"/>
+<g transform="translate(9,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A1</text></g>
+<g transform="translate(22,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A2</text></g>
+<g transform="translate(35,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A3</text></g>
+<g transform="translate(48,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A4</text></g>
+<g transform="translate(61,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A5</text></g>
+<g transform="translate(74,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A6</text></g>
+<g transform="translate(87,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A7</text></g>
+<g transform="translate(100,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A8</text></g>
+<g transform="translate(113,20.25)" text-anchor="middle">
+<rect x="-6" y="-12" width="12" height="24" fill="#f0b070"/>
+<text y="17" font-size="3.4">U</text></g>
+<rect x="126" y="2.25" width="218" height="36" fill="#acf0da" stroke="#086d69" stroke-width=".3"/>
+<text x="133" y="20.25">Screened intake zone    /    218 × 36 mm</text></g>
+<text x="20" y="104" font-weight="bold">1U    /    2 cards    /    420 × 40.5    /    centers from left edge</text>
+<g transform="translate(20,108)">
+<rect width="420" height="40.5" fill="#f7faf9" stroke="#103247" stroke-width=".3"/>
+<g transform="translate(9,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A1</text></g>
+<g transform="translate(22,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A2</text></g>
+<g transform="translate(35,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A3</text></g>
+<g transform="translate(48,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A4</text></g>
+<g transform="translate(61,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A5</text></g>
+<g transform="translate(74,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A6</text></g>
+<g transform="translate(87,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A7</text></g>
+<g transform="translate(100,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A8</text></g>
+<g transform="translate(113,20.25)" text-anchor="middle">
+<rect x="-6" y="-12" width="12" height="24" fill="#c0c5c9"/>
+<text y="17" font-size="3.4">—</text></g>
+<g transform="translate(299,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B1</text></g>
+<g transform="translate(312,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B2</text></g>
+<g transform="translate(325,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B3</text></g>
+<g transform="translate(338,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B4</text></g>
+<g transform="translate(351,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B5</text></g>
+<g transform="translate(364,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B6</text></g>
+<g transform="translate(377,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B7</text></g>
+<g transform="translate(390,20.25)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B8</text></g>
+<g transform="translate(403,20.25)" text-anchor="middle">
+<rect x="-6" y="-12" width="12" height="24" fill="#c0c5c9"/>
+<text y="17" font-size="3.4">—</text></g>
+<rect x="126" y="2.25" width="160" height="36" fill="#acf0da" stroke="#086d69" stroke-width=".3"/>
+<text x="133" y="20.25">Screened intake zone    /    160 × 36 mm</text></g>
+<text x="20" y="177" font-weight="bold">2U    /    1 card    /    420 × 80    /    centers from left edge</text>
+<g transform="translate(20,181)">
+<rect width="420" height="80" fill="#f7faf9" stroke="#103247" stroke-width=".3"/>
+<g transform="translate(9,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A1</text></g>
+<g transform="translate(22,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A2</text></g>
+<g transform="translate(35,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A3</text></g>
+<g transform="translate(48,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A4</text></g>
+<g transform="translate(61,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A5</text></g>
+<g transform="translate(74,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A6</text></g>
+<g transform="translate(87,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A7</text></g>
+<g transform="translate(100,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A8</text></g>
+<g transform="translate(113,40.0)" text-anchor="middle">
+<rect x="-6" y="-12" width="12" height="24" fill="#f0b070"/>
+<text y="17" font-size="3.4">U</text></g>
+<rect x="126" y="13.0" width="218" height="54" fill="#acf0da" stroke="#086d69" stroke-width=".3"/>
+<text x="133" y="40.0">Screened intake zone    /    218 × 54 mm</text></g>
+<text x="20" y="292" font-weight="bold">2U    /    2 cards    /    420 × 80    /    centers from left edge</text>
+<g transform="translate(20,296)">
+<rect width="420" height="80" fill="#f7faf9" stroke="#103247" stroke-width=".3"/>
+<g transform="translate(9,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A1</text></g>
+<g transform="translate(22,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A2</text></g>
+<g transform="translate(35,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A3</text></g>
+<g transform="translate(48,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A4</text></g>
+<g transform="translate(61,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A5</text></g>
+<g transform="translate(74,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A6</text></g>
+<g transform="translate(87,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A7</text></g>
+<g transform="translate(100,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">A8</text></g>
+<g transform="translate(113,40.0)" text-anchor="middle">
+<rect x="-6" y="-12" width="12" height="24" fill="#c0c5c9"/>
+<text y="17" font-size="3.4">—</text></g>
+<g transform="translate(299,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B1</text></g>
+<g transform="translate(312,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B2</text></g>
+<g transform="translate(325,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B3</text></g>
+<g transform="translate(338,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B4</text></g>
+<g transform="translate(351,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B5</text></g>
+<g transform="translate(364,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B6</text></g>
+<g transform="translate(377,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B7</text></g>
+<g transform="translate(390,40.0)" text-anchor="middle">
+<rect x="-4.8" y="-6.7" width="9.6" height="13.4" fill="#bedeee" stroke="#103247" stroke-width=".2"/>
+<circle cy="-9" r="1.1"/><circle cy="9" r="1.1"/>
+<text y="17" font-size="3.4">B8</text></g>
+<g transform="translate(403,40.0)" text-anchor="middle">
+<rect x="-6" y="-12" width="12" height="24" fill="#c0c5c9"/>
+<text y="17" font-size="3.4">—</text></g>
+<rect x="126" y="13.0" width="160" height="54" fill="#acf0da" stroke="#086d69" stroke-width=".3"/>
+<text x="133" y="40.0">Screened intake zone    /    160 × 54 mm</text></g>
+<path d="M20 393v4h100v-4" stroke="#103247" fill="none" stroke-width=".3"/>
+<text x="20" y="403">100 mm scale check</text>
+<text x="20" y="415">LC centers at x = 9 + 13j mm for j = 0…7. Add 290 for B. Hole centers ±9 vertically. Check actual adapter tolerances.</text>
+<text x="20" y="424">Do not cut from this sheet. Insert only, excluding rack ears, supports and return flanges. Validate net open area and stiffness.</text>
+</g></svg>
