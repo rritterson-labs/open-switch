@@ -39,3 +39,7 @@ The [controller audit and inventory tool](docs/controller.md) cover PCIe and bre
 See [eight-port simulation results](docs/simulation.md) for the proposed schedule and its limits.
 
 See the [historical $200 budget](docs/budget.md) for the closest sampled configurations and purchase limits.
+
+## Repository checks
+
+GitHub manages CodeQL through default setup. It scans Python and GitHub Actions. [Dependabot](.github/dependabot.yml) checks weekly for updates to workflow actions and the [optional document generation dependencies](tools/requirements.txt). The simulation tests use only the Python standard library.
